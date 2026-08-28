@@ -1,0 +1,55 @@
+2026-08-27 15:17:38.636 [restartedMain] INFO  com.session14.Session14Application - Starting Session14Application using Java 21.0.12 with PID 28976 (D:\IT213\Session14\build\classes\java\main started by MSI in D:\IT213\Session14)
+2026-08-27 15:17:38.637 [restartedMain] DEBUG com.session14.Session14Application - Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-08-27 15:17:38.637 [restartedMain] INFO  com.session14.Session14Application - No active profile set, falling back to 1 default profile: "default"
+2026-08-27 15:20:55.694 [restartedMain] INFO  com.session14.Session14Application - Starting Session14Application using Java 21.0.12 with PID 15260 (D:\IT213\Session14\build\classes\java\main started by MSI in D:\IT213\Session14)
+2026-08-27 15:20:55.697 [restartedMain] DEBUG com.session14.Session14Application - Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-08-27 15:20:55.699 [restartedMain] INFO  com.session14.Session14Application - No active profile set, falling back to 1 default profile: "default"
+2026-08-27 15:22:54.047 [restartedMain] INFO  com.session14.Session14Application - Starting Session14Application using Java 21.0.12 with PID 16692 (D:\IT213\Session14\build\classes\java\main started by MSI in D:\IT213\Session14)
+2026-08-27 15:22:54.048 [restartedMain] DEBUG com.session14.Session14Application - Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-08-27 15:22:54.049 [restartedMain] INFO  com.session14.Session14Application - No active profile set, falling back to 1 default profile: "default"
+2026-08-27 15:23:06.921 [restartedMain] INFO  com.session14.Session14Application - Started Session14Application in 13.372 seconds (process running for 14.577)
+2026-08-27 15:23:06.928 [restartedMain] INFO  c.s.m.s.DocumentIngestionService - ═══ [RAG Pipeline] Bắt đầu nạp tài liệu vào Vector Store ═══
+2026-08-27 15:23:06.928 [restartedMain] INFO  c.s.m.s.DocumentIngestionService - Cấu hình Chunking: chunkSize=500, chunkOverlap=50
+2026-08-27 15:23:06.928 [restartedMain] INFO  c.s.m.s.DocumentIngestionService - [RAG Pipeline] Đang xử lý tài liệu: quy-che-van-chuyen.md
+2026-08-27 15:23:07.061 [restartedMain] INFO  c.s.m.s.DocumentIngestionService - [RAG Pipeline] Tài liệu 'quy-che-van-chuyen.md' → 16 chunk(s)
+2026-08-27 15:23:07.960 [restartedMain] ERROR c.s.m.s.DocumentIngestionService - [RAG Pipeline] Lỗi khi nạp tài liệu: 401: API key expired.
+com.openai.errors.UnauthorizedException: 401: API key expired.
+	at com.openai.errors.UnauthorizedException$Builder.build(UnauthorizedException.kt:98)
+	at com.openai.core.handlers.ErrorHandler$errorHandler$1.handle(ErrorHandler.kt:59)
+	at com.openai.core.handlers.ErrorHandler$errorHandler$1.handle(ErrorHandler.kt:46)
+	at com.openai.services.blocking.EmbeddingServiceImpl$WithRawResponseImpl.create(EmbeddingServiceImpl.kt:80)
+	at com.openai.services.blocking.EmbeddingServiceImpl.create(EmbeddingServiceImpl.kt:44)
+	at org.springframework.ai.openai.OpenAiEmbeddingModel.lambda$call$3(OpenAiEmbeddingModel.java:251)
+	at io.micrometer.observation.Observation.observe(Observation.java:634)
+	at org.springframework.ai.openai.OpenAiEmbeddingModel.call(OpenAiEmbeddingModel.java:249)
+	at org.springframework.ai.embedding.EmbeddingModel.embed(EmbeddingModel.java:110)
+	at org.springframework.ai.vectorstore.pgvector.PgVectorStore.doAdd(PgVectorStore.java:261)
+	at org.springframework.ai.vectorstore.observation.AbstractObservationVectorStore.lambda$add$1(AbstractObservationVectorStore.java:84)
+	at io.micrometer.observation.Observation.observe(Observation.java:569)
+	at org.springframework.ai.vectorstore.observation.AbstractObservationVectorStore.add(AbstractObservationVectorStore.java:84)
+	at com.session14.module1_rag.service.DocumentIngestionService.ingestDocuments(DocumentIngestionService.java:119)
+	at com.session14.module1_rag.service.DocumentIngestionService.run(DocumentIngestionService.java:62)
+	at org.springframework.boot.SpringApplication.lambda$callRunner$0(SpringApplication.java:788)
+	at org.springframework.util.function.ThrowingConsumer$1.acceptWithException(ThrowingConsumer.java:82)
+	at org.springframework.util.function.ThrowingConsumer.accept(ThrowingConsumer.java:60)
+	at org.springframework.util.function.ThrowingConsumer$1.accept(ThrowingConsumer.java:86)
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:800)
+	at org.springframework.boot.SpringApplication.callRunner(SpringApplication.java:788)
+	at org.springframework.boot.SpringApplication.lambda$callRunners$0(SpringApplication.java:776)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.SortedOps$SizedRefSortingSink.end(SortedOps.java:357)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:510)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at org.springframework.boot.SpringApplication.callRunners(SpringApplication.java:776)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:328)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1365)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at com.session14.Session14Application.main(Session14Application.java:30)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:52)
+2026-08-27 15:23:07.963 [restartedMain] INFO  c.s.m.s.DocumentIngestionService - ═══ [RAG Pipeline] Hoàn thành nạp tài liệu ═══

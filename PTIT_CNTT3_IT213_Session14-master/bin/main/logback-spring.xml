@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  logback-spring.xml — SmartHub
+  ═══════════════════════════════════════════════════════════════════════════════
+  MỤC ĐÍCH QUAN TRỌNG (Module 3 - MCP / Stdio Pollution Protection):
+  Toàn bộ log của ứng dụng được chuyển hướng sang System.err (stderr).
+  Điều này giữ cho luồng stdout hoàn toàn sạch, chỉ dành riêng cho
+  các gói tin JSON-RPC của giao thức MCP Stdio Transport.
+  ═══════════════════════════════════════════════════════════════════════════════
+-->
+<configuration>
+
+    <!-- ── Appender: ghi log ra System.err (KHÔNG phải System.out) ──────────── -->
+    <appender name="STDERR" class="ch.qos.logback.core.ConsoleAppender">
+        <!-- Chuyển hướng sang stderr để không làm hỏng luồng MCP JSON-RPC -->
+        <target>System.err</target>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ── Appender: ghi log ra file (tùy chọn) ─────────────────────────────── -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/smarthub.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/smarthub.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <timeBasedFileNamingAndTriggeringPolicy
+                class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
+                <maxFileSize>10MB</maxFileSize>
+            </timeBasedFileNamingAndTriggeringPolicy>
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ── Logger: Spring AI (verbose ở DEBUG để tiện debug RAG/Agent) ──────── -->
+    <logger name="org.springframework.ai" level="DEBUG" additivity="false">
+        <appender-ref ref="STDERR"/>
+    </logger>
+
+    <!-- ── Logger: SmartHub application ─────────────────────────────────────── -->
+    <logger name="com.session14" level="DEBUG" additivity="false">
+        <appender-ref ref="STDERR"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <!-- ── Logger: Hibernate SQL (tắt để giảm noise) ────────────────────────── -->
+    <logger name="org.hibernate.SQL" level="WARN" additivity="false">
+        <appender-ref ref="STDERR"/>
+    </logger>
+
+    <!-- ── Root Logger ───────────────────────────────────────────────────────── -->
+    <root level="INFO">
+        <appender-ref ref="STDERR"/>
+    </root>
+
+</configuration>

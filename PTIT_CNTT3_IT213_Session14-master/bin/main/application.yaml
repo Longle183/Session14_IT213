@@ -1,0 +1,97 @@
+spring:
+  application:
+    name: smarthub
+
+  # ── Tắt Banner Spring Boot để tránh Stdio Pollution (Module 3 - MCP) ─────────
+  main:
+    banner-mode: off
+
+  # ── Cấu hình Datasource (PostgreSQL + Pgvector) ───────────────────────────────
+  datasource:
+    url: jdbc:postgresql://aws-0-ap-southeast-2.pooler.supabase.com:6543/postgres                          # <FILL: jdbc:postgresql://localhost:5432/smarthub>
+    username: postgres.vcvhukhvruytldxxxdvb                     # <FILL: postgres>
+    password: Manhduy0989                    # <FILL: your_password>
+    driver-class-name: org.postgresql.Driver
+
+  # ── Cấu hình JPA / Hibernate ──────────────────────────────────────────────────
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: false
+
+  # ── Khởi tạo Schema SQL khi ứng dụng khởi động ───────────────────────────────
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+  # ── Cấu hình Spring AI ────────────────────────────────────────────────────────
+  ai:
+    openai:
+      api-key: ${OPEN_ROUTER_API_KEY}  # <FILL: sk-...>
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.1
+          max-tokens: 2048
+      embedding:
+        options:
+          model: text-embedding-3-small
+      base-url: ${OPEN_ROUTER_BASED_URL}
+
+    # ── Pgvector — Kho lưu trữ Vector cho RAG ──────────────────────────────────
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 1536
+        initialize-schema: true
+
+    # ── MCP Client — Kết nối tới MCP Server nội bộ (Stdio Transport) ───────────
+    mcp:
+      client:
+        enabled: true
+        stdio:
+          connections:
+            smarthub-mcp-server:
+              command: java
+              args:
+                - "-cp"
+                - "build/libs/smarthub-mcp-server.jar"
+                - "com.session14.module3_mcp.server.McpServerApplication"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, prometheus
+  tracing:
+    enabled: true
+    sampling:
+      probability: 1.0
+  otlp:
+    tracing:
+      endpoint:                   # <FILL: https://cloud.langfuse.com/api/public/otel/v1/traces>
+
+## ── Cấu hình Langfuse Credentials ────────────────────────────────────────────────
+#langfuse:
+#  secret-key:                     # <FILL: sk-lf-...>
+#  public-key:                     # <FILL: pk-lf-...>
+#  host: https://cloud.langfuse.com
+
+# ── Cấu hình SmartHub nghiệp vụ ──────────────────────────────────────────────────
+smarthub:
+  rag:
+    chunk-size: 500
+    chunk-overlap: 50             # 10% overlap
+    similarity-threshold: 0.7
+    top-k: 5
+  agent:
+    max-tool-iterations: 6       # Giới hạn chống vòng lặp vô hạn (RQ-04)
+  mcp:
+    sql:
+      max-limit: 100             # Tự động ép LIMIT tối đa 100 dòng
